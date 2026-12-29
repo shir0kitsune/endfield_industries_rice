@@ -1,3 +1,16 @@
+# Динамическая ширина рамки fastfetch на всю оставшуюся ширину окна Alacritty
+fastfetch() {
+    local cols=$(tput cols 2>/dev/null || echo 80)
+    local box_w=$(( cols - 38 ))
+    [ $box_w -lt 38 ] && box_w=38
+    local d1=$(printf "─%.0s" $(seq 1 $(( box_w - 26 ))))
+    local d2=$(printf "─%.0s" $(seq 1 $(( box_w - 28 ))))
+    local d3=$(printf "─%.0s" $(seq 1 $(( box_w - 2 ))))
+    local tmp_cfg="/tmp/fastfetch-dyn.jsonc"
+    sed -e "s/{D1}/$d1/g" -e "s/{D2}/$d2/g" -e "s/{D3}/$d3/g" "$HOME/.config/fastfetch/config.jsonc" > "$tmp_cfg"
+    command fastfetch -c "$tmp_cfg" "$@"
+}
+
 [[ $- == *i* ]] && fastfetch
 
 
