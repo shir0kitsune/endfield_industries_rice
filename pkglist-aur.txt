@@ -1,0 +1,15 @@
+amneziavpn-bin
+bibata-cursor-theme-bin
+darkly-bin
+google-chrome
+localsend-bin
+nautilus-open-any-terminal
+otf-bender
+papirus-folders
+paru
+realesrgan-ncnn-vulkan-bin
+reflector-simple
+ttf-harmonyos-sans
+ttf-jost
+ttf-michroma
+ttf-raleway

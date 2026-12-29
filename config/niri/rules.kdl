@@ -1,0 +1,53 @@
+// Глобальные правила для всех окон (скругление углов и обрезка по контуру)
+window-rule {
+    geometry-corner-radius 4
+    clip-to-geometry true
+}
+
+// Плавающие окна для системных утилит, настроек и менеджеров
+window-rule {
+    match app-id=r#"^(pavucontrol|org\.pulseaudio\.pavucontrol|nm-connection-editor|blueman-manager)$"#
+    match app-id=r#"^(org\.gnome\.Calculator|galculator|qalculate-gtk)$"#
+    match app-id=r#"^(nwg-look|qt5ct|qt6ct|kvantummanager)$"#
+    open-floating true
+}
+
+// Плавающие диалоговые окна (выбор файлов, подтверждения, прогресс)
+window-rule {
+    match title=r#"^(Открыть|Сохранить|Выбор файла|Open|Save|Select|Confirm|Подтверждение|Переименование).*$"#
+    match app-id=r#"^xdg-desktop-portal-gtk$"#
+    open-floating true
+}
+
+// Картинка в картинке (PiP) в браузерах
+window-rule {
+    match app-id=r#"^(firefox|chromium|google-chrome)$"# title=r#"^(Picture-in-Picture|Картинка в картинке)$"#
+    open-floating true
+}
+
+// Исключение для скриншотов (защита приватных окон при необходимости)
+// window-rule {
+//     match app-id=r#"^(org\.keepassxc\.KeePassXC|Bitwarden)$"#
+//     block-out-from "screen-capture"
+// }
+
+// Подавление двойных рамок и системных заголовков для Qt / XWayland (VirtualBox, AmneziaVPN)
+window-rule {
+    match app-id=r#"^(VirtualBox|VirtualBox Manager|VirtualBox Machine|AmneziaVPN)$"#
+    draw-border-with-background false
+}
+
+window-rule {
+    match app-id=r#"^rofi$"#
+    open-floating true
+    geometry-corner-radius 0
+    focus-ring {
+        off
+    }
+}
+
+// Nautilus: плавающие окна для свойств и прогресса операций
+window-rule {
+    match app-id=r#"^org\.gnome\.Nautilus$"# title=r#"^(Свойства|Properties|Операции с файлами|File Operations).*$"#
+    open-floating true
+}

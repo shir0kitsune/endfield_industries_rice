@@ -1,0 +1,92 @@
+{
+    "$schema": "https://github.com",
+    "logo": {
+        "type": "file",
+        "source": "~/.config/fastfetch/endfield.txt",
+        "color": {
+            "1": "#d4d4d4",
+            "2": "#f5c242",
+            "3": "#585858"
+        },
+        "padding": {
+            "top": 2,
+            "left": 0,
+            "right": 2
+        }
+    },
+    "display": {
+        "separator": " : ",
+        "color": {
+            "keys": "#f5c242",
+            "title": "#e0e0e0",
+            "separator": "#585858"
+        },
+        "key": {
+            "width": 8
+        }
+    },
+    "modules": [
+        {
+            "type": "custom",
+            "format": "\u001b[38;2;90;90;90m┌─[ OPERATOR TELEMETRY ]─────────────────┐\u001b[0m"
+        },
+        {
+            "type": "title",
+            "key": "ID",
+            "format": "{user-name}@{host-name}"
+        },
+        {
+            "type": "os",
+            "key": "SYS_OS",
+            "format": "{name} ({arch})"
+        },
+        {
+            "type": "kernel",
+            "key": "KERNEL",
+            "format": "{release}"
+        },
+        {
+            "type": "wm",
+            "key": "ENV_WM",
+            "format": "{pretty-name} + Noctalia v5"
+        },
+        {
+            "type": "custom",
+            "format": "\u001b[38;2;90;90;90m├─[ HARDWARE DIAGNOSTICS ]───────────────┤\u001b[0m"
+        },
+        {
+            "type": "cpu",
+            "key": "CPU",
+            "format": "{name} ({cores-logical}T)"
+        },
+        {
+            "type": "gpu",
+            "key": "GPU",
+            "format": "{name}"
+        },
+        {
+            "type": "memory",
+            "key": "MEMORY",
+            "format": "{used} / {total} ({percentage})"
+        },
+        {
+            "type": "disk",
+            "key": "DISK",
+            "folders": "/",
+            "format": "{size-used} / {size-total} ({size-percentage})"
+        },
+        {
+            "type": "battery",
+            "key": "POWER",
+            "format": "{capacity} [{status}]"
+        },
+        {
+            "type": "uptime",
+            "key": "UPTIME"
+        },
+        {
+            "type": "custom",
+            "format": "\u001b[38;2;90;90;90m└────────────────────────────────────────┘\u001b[0m"
+        }
+    ]
+}

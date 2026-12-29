@@ -1,0 +1,10 @@
+# Исключаем кэш, временные файлы и автогенерируемые темы
+*.bak
+*.log
+.DS_Store
+config/noctalia/cache/
+config/noctalia/plugins/*/cache/
+config/gtk-3.0/gtk.css
+config/gtk-4.0/gtk.css
+config/qt6ct/colors/
+config/qt5ct/colors/

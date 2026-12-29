@@ -1,0 +1,4 @@
+#!/bin/bash
+if [ -n "$NAUTILUS_SCRIPT_SELECTED_FILE_PATHS" ]; then
+    echo "$NAUTILUS_SCRIPT_SELECTED_FILE_PATHS" | xargs -d '\n' blueman-sendto
+fi

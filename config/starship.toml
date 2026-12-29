@@ -1,0 +1,58 @@
+add_newline = true
+
+format = """
+[┌─](fg:#4a4a4a)[\\[](#4a4a4a)[ENDFIELD](bold fg:#f5c242)[ // ](fg:#6e6e6e)$hostname[\\]](#4a4a4a) $directory$git_branch$git_status$python$rust$nodejs$cmd_duration
+[└─](fg:#4a4a4a)$character"""
+
+[hostname]
+ssh_only = false
+format = "[$hostname](bold fg:#d4d4d4)"
+disabled = false
+
+[directory]
+style = "bold fg:#e0e0e0"
+format = "[\\[DIR: $path\\]]($style) "
+truncation_length = 3
+truncation_symbol = "…/"
+read_only = " [RO]"
+read_only_style = "fg:#cf5c5c"
+
+[git_branch]
+symbol = "GIT:"
+style = "fg:#93b6d1"
+format = "[\\[$symbol$branch\\]]($style) "
+
+[git_status]
+style = "fg:#f5c242"
+format = "([\\[$all_status$ahead_behind\\]]($style) )"
+conflicted = "!"
+ahead = "⇡${count}"
+behind = "⇣${count}"
+untracked = "?"
+modified = "~"
+staged = "+"
+
+[python]
+symbol = "PY:"
+style = "fg:#95bf95"
+format = "[\\[$symbol$version\\]]($style) "
+
+[rust]
+symbol = "RS:"
+style = "fg:#e07575"
+format = "[\\[$symbol$version\\]]($style) "
+
+[nodejs]
+symbol = "JS:"
+style = "fg:#95bf95"
+format = "[\\[$symbol$version\\]]($style) "
+
+[cmd_duration]
+min_time = 2000
+style = "fg:#787878"
+format = "[\\[TIME: $duration\\]]($style)"
+
+[character]
+success_symbol = "[❯](bold fg:#f5c242)"
+error_symbol = "[❯](bold fg:#cf5c5c)"
+vimcmd_symbol = "[❮](bold fg:#93b6d1)"
