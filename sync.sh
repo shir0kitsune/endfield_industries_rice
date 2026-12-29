@@ -52,12 +52,18 @@ if os.path.exists(p):
 '
 
 
-# Очистка вызовов аппаратных скриптов в копии binds.kdl для публичных dotfiles
+
+
+# Очистка hardware-специфичных строк и скриптов в копиях конфигов Niri
+NIRI_CONF_REPO="$REPO/config/niri/config.kdl"
+if [ -f "$NIRI_CONF_REPO" ]; then
+    sed -i -E "/xhost \+SI:localuser:root/d" "$NIRI_CONF_REPO"
+fi
+
 BINDS_REPO="$REPO/config/niri/binds.kdl"
 if [ -f "$BINDS_REPO" ]; then
-    sed -i -E         -e "/\/usr\/local\/bin\/(toggle-|cycle-power-profile)/d"         -e "/(Fn\+F6|Fn\+F9|Fn\+F10|Fn\+F\))/d"         "$BINDS_REPO"
-    # Возвращаем универсальный бинд микрофона вместо скрипта со светодиодом
-    sed -i "/^}/i \    XF86AudioMicMute allow-when-locked=true { spawn \"wpctl\" \"set-mute\" \"@DEFAULT_AUDIO_SOURCE@\" \"toggle\"; }" "$BINDS_REPO"
+    sed -i -E         -e "/\/usr\/local\/bin\//d"         -e "/(Fn\+F6|Fn\+F8|Fn\+F9|Fn\+F10|Fn\+F11|Fn\+F12|Fn\+F\))/d"         -e "/XF86(Launch[0-9]|TouchpadToggle|WebCam|Tools)/d"         "$BINDS_REPO"
+    grep -q "XF86AudioMicMute" "$BINDS_REPO" || sed -i "/^}/i \    XF86AudioMicMute allow-when-locked=true { spawn \"wpctl\" \"set-mute\" \"@DEFAULT_AUDIO_SOURCE@\" \"toggle\"; }" "$BINDS_REPO"
 fi
 
 echo "==> Сохранение обоев и SVG-логотипа..."

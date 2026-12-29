@@ -6,7 +6,6 @@ include "keyboard.kdl"
 include "touchpad.kdl"
 include "binds.kdl"
 
-spawn-at-startup "sh" "-c" "sleep 1 && xhost +SI:localuser:root"
 
 // Автозапуск оболочки Noctalia Shell и Xwayland
 spawn-at-startup "noctalia"

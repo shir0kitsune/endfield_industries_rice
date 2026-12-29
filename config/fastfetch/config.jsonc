@@ -48,7 +48,13 @@
         {
             "type": "wm",
             "key": "WM",
-            "format": "{pretty-name} {version} + Noctalia v5"
+            "format": "{pretty-name} {version} ({protocol-name})"
+        },
+        {
+            "type": "command",
+            "key": "SHELL",
+            "text": "noctalia --version 2>/dev/null | grep -oE \"[0-9]+\\.[0-9]+(\\.[0-9]+)?\" | head -n1 || pacman -Q noctalia-shell noctalia 2>/dev/null | awk \"{print \\$2}\" | head -n1",
+            "format": "Noctalia v{result}"
         },
         {
             "type": "custom",
