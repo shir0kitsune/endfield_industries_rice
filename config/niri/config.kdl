@@ -47,3 +47,9 @@ environment {
 
 // Managed by the Noctalia cursor plugin - edits here are overwritten.
 include "cursor.kdl"
+
+gestures {
+    hot-corners {
+        off
+    }
+}

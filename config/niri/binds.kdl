@@ -64,4 +64,6 @@ binds {
     Alt+F2 { spawn "rofi" "-show" "run"; }
     // Меню завершения сессии Noctalia v5
     Mod+Escape { spawn "noctalia" "msg" "panel-toggle" "session"; }
+    // Обзор рабочих столов (Overview)
+    Mod+O repeat=false { toggle-overview; }
 }

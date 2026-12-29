@@ -1,1 +1,0 @@
-ACTION=="add", SUBSYSTEM=="leds", KERNEL=="platform::micmute", RUN+="/bin/chgrp audio /sys%p/brightness", RUN+="/bin/chmod 664 /sys%p/brightness"
