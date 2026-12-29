@@ -22,7 +22,7 @@
             "separator": "#585858"
         },
         "key": {
-            "width": 9
+            "width": 0
         }
     },
     "modules": [
@@ -32,27 +32,27 @@
         },
         {
             "type": "title",
-            "key": "ID",
+            "key": "ID     ",
             "format": "{user-name}@{host-name}"
         },
         {
             "type": "os",
-            "key": "SYS_OS",
+            "key": "SYS_OS ",
             "format": "{name} ({arch})"
         },
         {
             "type": "kernel",
-            "key": "KERNEL",
+            "key": "KERNEL ",
             "format": "{release}"
         },
         {
             "type": "wm",
-            "key": "WM",
+            "key": "WM     ",
             "format": "{pretty-name} {version} ({protocol-name})"
         },
         {
             "type": "command",
-            "key": "SHELL",
+            "key": "SHELL  ",
             "text": "noctalia --version 2>/dev/null | grep -oE \"[0-9]+\\.[0-9]+(\\.[0-9]+)?\" | head -n1 || pacman -Q noctalia-shell noctalia 2>/dev/null | awk \"{print \\$2}\" | head -n1",
             "format": "Noctalia v{result}"
         },
@@ -62,33 +62,33 @@
         },
         {
             "type": "cpu",
-            "key": "CPU",
+            "key": "CPU    ",
             "format": "{name} ({cores-logical}T)"
         },
         {
             "type": "gpu",
-            "key": "GPU",
+            "key": "GPU    ",
             "format": "{name}"
         },
         {
             "type": "memory",
-            "key": "MEMORY",
+            "key": "MEMORY ",
             "format": "{used} / {total} ({percentage})"
         },
         {
             "type": "disk",
-            "key": "DISK",
+            "key": "DISK   ",
             "folders": "/",
             "format": "{size-used} / {size-total} ({size-percentage})"
         },
         {
             "type": "battery",
-            "key": "POWER",
+            "key": "POWER  ",
             "format": "{capacity} [{status}]"
         },
         {
             "type": "uptime",
-            "key": "UPTIME"
+            "key": "UPTIME "
         },
         {
             "type": "custom",
