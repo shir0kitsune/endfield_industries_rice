@@ -47,8 +47,8 @@
         },
         {
             "type": "wm",
-            "key": "ENV_WM",
-            "format": "{pretty-name} + Noctalia v5"
+            "key": "WM",
+            "format": "{pretty-name} {version} + Noctalia v5"
         },
         {
             "type": "custom",

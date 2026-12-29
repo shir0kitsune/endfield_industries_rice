@@ -23,10 +23,6 @@ binds {
     Mod+K     { focus-window-up; }
     Mod+Shift+L { focus-column-right; }
     
-    XF86Launch4 allow-when-locked=true { spawn "/usr/local/bin/cycle-power-profile.sh"; }
-    XF86WebCam allow-when-locked=true { spawn "/usr/local/bin/toggle-camera.sh"; }
-    XF86TouchpadToggle allow-when-locked=true { spawn "/usr/local/bin/toggle-touchpad.sh"; }
-    XF86AudioMicMute allow-when-locked=true { spawn "/usr/local/bin/toggle-mic.sh"; }
     Mod+Shift+S { spawn "noctalia" "msg" "screenshot-region"; }
     XF86Launch1 { spawn "noctalia" "msg" "panel-toggle" "controlCenter"; }
     XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "set" "5%+"; }
@@ -66,4 +62,5 @@ binds {
     Mod+Escape { spawn "noctalia" "msg" "panel-toggle" "session"; }
     // Обзор рабочих столов (Overview)
     Mod+O repeat=false { toggle-overview; }
+    XF86AudioMicMute allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
 }

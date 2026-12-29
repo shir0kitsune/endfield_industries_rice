@@ -51,6 +51,15 @@ if os.path.exists(p):
         json.dump(data, f, indent=4)
 '
 
+
+# Очистка вызовов аппаратных скриптов в копии binds.kdl для публичных dotfiles
+BINDS_REPO="$REPO/config/niri/binds.kdl"
+if [ -f "$BINDS_REPO" ]; then
+    sed -i -E         -e "/\/usr\/local\/bin\/(toggle-|cycle-power-profile)/d"         -e "/(Fn\+F6|Fn\+F9|Fn\+F10|Fn\+F\))/d"         "$BINDS_REPO"
+    # Возвращаем универсальный бинд микрофона вместо скрипта со светодиодом
+    sed -i "/^}/i \    XF86AudioMicMute allow-when-locked=true { spawn \"wpctl\" \"set-mute\" \"@DEFAULT_AUDIO_SOURCE@\" \"toggle\"; }" "$BINDS_REPO"
+fi
+
 echo "==> Сохранение обоев и SVG-логотипа..."
 mkdir -p "$REPO/wallpapers"
 cp "$HOME/Pictures/Wallpapers/endfield-4k.png" "$REPO/wallpapers/" 2>/dev/null || true
