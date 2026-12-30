@@ -13,12 +13,12 @@ disabled = false
 style = "bold fg:#e0e0e0"
 format = "[\\[DIR: $path\\]]($style) "
 truncation_length = 3
-truncation_symbol = ".../"
+truncation_symbol = "…/"
 read_only = " [RO]"
 read_only_style = "fg:#cf5c5c"
 
 [git_branch]
-symbol = "GIT:"
+symbol = " "
 style = "fg:#93b6d1"
 format = "[\\[$symbol$branch\\]]($style) "
 
@@ -26,8 +26,8 @@ format = "[\\[$symbol$branch\\]]($style) "
 style = "fg:#f5c242"
 format = "([\\[$all_status$ahead_behind\\]]($style) )"
 conflicted = "!"
-ahead = "^${count}"
-behind = "v${count}"
+ahead = "⇡${count}"
+behind = "⇣${count}"
 untracked = "?"
 modified = "~"
 staged = "+"

@@ -96,6 +96,7 @@ telegram-desktop
 terminus-font
 ttc-iosevka
 ttf-ibm-plex
+ttf-iosevka-nerd
 ttf-montserrat
 tuned
 tuned-ppd
