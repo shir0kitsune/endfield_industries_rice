@@ -22,10 +22,24 @@ source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zs
 # Инициализация промпта Starship
 eval "$(starship init zsh)"
 # Сворачивание предыдущего промпта в одну строку с ▶ (Transient Prompt)
+zle-line-init() {
+    emulate -L zsh
+    [[ $CONTEXT == start ]] || return 0
+    PROMPT="$(starship prompt --terminal-width="$COLUMNS" --keymap="${KEYMAP:-}" --status="$STARSHIP_CMD_STATUS" --pipestatus="${STARSHIP_PIPE_STATUS[*]}" --cmd-duration="${STARSHIP_DURATION:-}" --jobs="$STARSHIP_JOBS_COUNT")"
+    zle reset-prompt
+}
+zle -N zle-line-init
+
 zle-line-finish() {
     PROMPT="%F{#f5c242}▶%f "
     RPROMPT=""
     zle reset-prompt
+}
+zle -N zle-line-finish
+
+TRAPINT() {
+    zle && zle-line-finish
+    return $(( 128 + $1 ))
 }
 zle -N zle-line-finish
 
