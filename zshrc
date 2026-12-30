@@ -31,7 +31,7 @@ zle-line-init() {
 zle -N zle-line-init
 
 zle-line-finish() {
-    PROMPT="%F{#f5c242}▶%f "
+    PROMPT="%F{#f5c242}//%f "
     RPROMPT=""
     zle reset-prompt
 }
