@@ -13,7 +13,7 @@ disabled = false
 style = "bold fg:#e0e0e0"
 format = "[\\[DIR: $path\\]]($style) "
 truncation_length = 3
-truncation_symbol = "  /"
+truncation_symbol = ".../"
 read_only = " [RO]"
 read_only_style = "fg:#cf5c5c"
 
