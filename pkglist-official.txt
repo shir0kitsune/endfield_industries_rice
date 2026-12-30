@@ -29,6 +29,7 @@ fzf
 geoclue
 ghostscript
 git
+gnome-font-viewer
 gnome-keyring
 gnome-text-editor
 gparted
