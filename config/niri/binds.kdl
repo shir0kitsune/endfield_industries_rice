@@ -50,9 +50,9 @@ binds {
     Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
     Mod+WheelScrollUp   cooldown-ms=150 { focus-workspace-up; }
 
-    Print { spawn "noctalia" "msg" "screenshot-fullscreen"; }
-    Ctrl+Print { spawn "noctalia" "msg" "screenshot-region"; }
-    Alt+Print { spawn "noctalia" "msg" "screenshot-window"; }
+    Print allow-when-locked=true { spawn "noctalia" "msg" "screenshot-fullscreen"; }
+    Ctrl+Print allow-when-locked=true { spawn "noctalia" "msg" "screenshot-region"; }
+    Alt+Print allow-when-locked=true { spawn "noctalia" "msg" "screenshot-window"; }
     Mod+Period { spawn "noctalia" "msg" "panel-toggle" "liamwh/emoji-picker:desktop"; }
     Mod+E { spawn "nautilus"; }
     // Быстрый запуск бинарников через Rofi (Alt+Space)

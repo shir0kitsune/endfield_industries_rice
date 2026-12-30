@@ -17,5 +17,6 @@ spotify
 ttf-harmonyos-sans
 ttf-jost
 ttf-michroma
+ttf-orbitron
 ttf-raleway
 yandex-music
