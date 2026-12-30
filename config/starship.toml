@@ -1,4 +1,4 @@
-add_newline = true
+add_newline = false
 
 format = """
 [┌─](fg:#4a4a4a)[\\[](#4a4a4a)[ENDFIELD](bold fg:#f5c242)[ // ](fg:#6e6e6e)$hostname[\\]](#4a4a4a) $directory$git_branch$git_status$python$rust$nodejs$cmd_duration

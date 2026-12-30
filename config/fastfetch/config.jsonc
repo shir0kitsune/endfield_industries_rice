@@ -2,15 +2,15 @@
     "$schema": "https://github.com",
     "logo": {
         "type": "file",
-        "source": "~/.config/fastfetch/endfield.txt",
+        "source": "~/.config/fastfetch/endfield_hybrid.txt",
         "color": {
-            "1": "#d4d4d4",
-            "2": "#f5c242",
-            "3": "#585858"
+            "1": "bright_black",
+            "2": "white",
+            "3": "yellow"
         },
         "padding": {
-            "top": 2,
-            "left": 0,
+            "top": 0,
+            "left": 1,
             "right": 2
         }
     },
@@ -37,8 +37,13 @@
         },
         {
             "type": "os",
-            "key": "SYS_OS ",
+            "key": "OS     ",
             "format": "{name} ({arch})"
+        },
+        {
+            "type": "shell",
+            "key": "TERM   ",
+            "format": "{pretty-name} {version}"
         },
         {
             "type": "kernel",
@@ -63,12 +68,12 @@
         {
             "type": "cpu",
             "key": "CPU    ",
-            "format": "{name} ({cores-logical}T)"
+            "format": "lua:local d = ...; local n = d.name:gsub('12th Gen ', ''):gsub('%([RT]M?%)', ''); local p, e = d.coreTypes:match('(%d+)%+(%d+)'); local c = p and (math.floor(p/2) .. 'P+' .. e .. 'E') or d.coreTypes; return n .. ' (' .. c .. ') @ ' .. d.freqMax"
         },
         {
             "type": "gpu",
             "key": "GPU    ",
-            "format": "{name}"
+            "format": "{vendor} {name} ({type})"
         },
         {
             "type": "memory",

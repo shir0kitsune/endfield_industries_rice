@@ -21,3 +21,15 @@ source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zs
 
 # Инициализация промпта Starship
 eval "$(starship init zsh)"
+# Сворачивание предыдущего промпта в одну строку с ▶ (Transient Prompt)
+zle-line-finish() {
+    PROMPT="%F{#f5c242}▶%f "
+    RPROMPT=""
+    zle reset-prompt
+}
+zle -N zle-line-finish
+
+TRAPINT() {
+    zle && zle-line-finish
+    return $(( 128 + $1 ))
+}

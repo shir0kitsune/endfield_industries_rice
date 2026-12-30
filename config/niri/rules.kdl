@@ -19,6 +19,18 @@ window-rule {
     open-floating true
 }
 
+window-rule {
+    // Регулярное выражение (?i) сработает для любого регистра (AmneziaVPN / amneziavpn)
+    match app-id=r#"(?i)^amneziavpn$"#
+    open-floating true
+}
+
+window-rule {
+    // Регулярное выражение (?i) сработает для любого регистра (AmneziaVPN / amneziavpn)
+    match app-id=r#"(?i)^org.localsend.localsend_app$"#
+    open-floating true
+}
+
 // Картинка в картинке (PiP) в браузерах
 window-rule {
     match app-id=r#"^(firefox|chromium|google-chrome)$"# title=r#"^(Picture-in-Picture|Картинка в картинке)$"#
